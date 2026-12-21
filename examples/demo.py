@@ -22,14 +22,14 @@ def main() -> None:
     client.post(
         "/auth/signup",
         json={
-            "email": "founder@startup.test",
+            "email": "founder@example.com",
             "password": "passw0rd!",
             "organization_name": "Startup Inc",
         },
     )
     token = client.post(
         "/auth/login",
-        json={"email": "founder@startup.test", "password": "passw0rd!"},
+        json={"email": "founder@example.com", "password": "passw0rd!"},
     ).json()["access_token"]
     headers = {"Authorization": f"Bearer {token}"}
 
